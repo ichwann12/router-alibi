@@ -24,5 +24,11 @@ if (charCount < 1 || charCount > 140 || line.trim().length === 0) {
   );
 }
 
+// The gate wants one line: refuse any line break, so a stray newline
+// in the text can never split the entry into two lines.
+if (line.includes("\n") || line.includes("\r")) {
+  throw new Error("entry line must be a single line");
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
